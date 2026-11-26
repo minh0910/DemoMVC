@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DemoMVC.Data;
@@ -7,6 +8,7 @@ using DemoMVC.Models;
 namespace DemoMVC.Controllers
 {
     // Bài 11: CRUD khoa bằng Modal + Ajax. Khoa còn ngành hoặc sinh viên thì không xoá được (Restrict)
+    [DisplayName("Khoa")]
     public class FacultyController : AjaxCrudController
     {
         private readonly ApplicationDbContext _context;

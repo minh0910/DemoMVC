@@ -1,0 +1,14 @@
+@model DemoMVC.ViewModels.UserRolesViewModel
+@{
+    Layout = "_ModalForm";
+    ViewData["FormTitle"] = "Gán role cho " + Model.Email;
+}
+<input type="hidden" asp-for="Id" />
+<p class="mb-2">@Model.FullName</p>
+@foreach (var role in Model.AllRoles)
+{
+    <label class="form-check">
+        <input type="checkbox" class="form-check-input" name="SelectedRoles" value="@role" checked="@Model.SelectedRoles.Contains(role)" />
+        @role
+    </label>
+}

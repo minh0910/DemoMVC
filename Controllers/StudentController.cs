@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ using DemoMVC.Services;
 namespace DemoMVC.Controllers
 {
     // Bài 11: CRUD sinh viên bằng Modal + Ajax
+    [DisplayName("Sinh viên")]
     public class StudentController : AjaxCrudController
     {
         private readonly ApplicationDbContext _context;

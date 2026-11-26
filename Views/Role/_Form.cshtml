@@ -1,0 +1,11 @@
+@model DemoMVC.ViewModels.RoleViewModel
+@{
+    Layout = "_ModalForm";
+    ViewData["Entity"] = "role";
+}
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" placeholder="VD: GiaoVu" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>

@@ -11,6 +11,11 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
+    @inject DemoMVC.Services.PermissionService PermissionService
+    @{
+        // Bài 14: chỉ hiện menu tới trang mà người dùng có quyền vào
+        async Task<bool> Can(string controller) => await PermissionService.HasPermissionAsync(User, controller, "Index");
+    }
     <header>
         <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
@@ -28,15 +33,28 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="DuLieu" asp-action="Index">5. Dữ liệu M-V-C</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="TrangThai" asp-action="Index">6. Trạng thái</a></li>
                         <li class="nav-item"><a class="nav-link" asp-controller="BoCuc" asp-action="Index">7. Layout</a></li>
-                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index">8. Sản phẩm</a></li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">10. Sinh viên</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" asp-controller="Student" asp-action="Index">Sinh viên</a></li>
-                                <li><a class="dropdown-item" asp-controller="Major" asp-action="Index">Ngành học</a></li>
-                                <li><a class="dropdown-item" asp-controller="Faculty" asp-action="Index">Khoa</a></li>
-                            </ul>
-                        </li>
+                        @if (await Can("Product")) { <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="Index">8. Sản phẩm</a></li> }
+                        @if (await Can("Student") || await Can("Major") || await Can("Faculty"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">10. Sinh viên</a>
+                                <ul class="dropdown-menu">
+                                    @if (await Can("Student")) { <li><a class="dropdown-item" asp-controller="Student" asp-action="Index">Sinh viên</a></li> }
+                                    @if (await Can("Major")) { <li><a class="dropdown-item" asp-controller="Major" asp-action="Index">Ngành học</a></li> }
+                                    @if (await Can("Faculty")) { <li><a class="dropdown-item" asp-controller="Faculty" asp-action="Index">Khoa</a></li> }
+                                </ul>
+                            </li>
+                        }
+                        @if (await Can("User") || await Can("Role"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">14. Phân quyền</a>
+                                <ul class="dropdown-menu">
+                                    @if (await Can("User")) { <li><a class="dropdown-item" asp-controller="User" asp-action="Index">Người dùng</a></li> }
+                                    @if (await Can("Role")) { <li><a class="dropdown-item" asp-controller="Role" asp-action="Index">Role và phân quyền</a></li> }
+                                </ul>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

@@ -1,4 +1,5 @@
 using DemoMVC.Data;
+using DemoMVC.Filters;
 using DemoMVC.Models;
 using DemoMVC.Services;
 using Microsoft.AspNetCore.Identity;
@@ -8,7 +9,11 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+// Bài 14: filter phân quyền động chạy trước mọi action
+builder.Services.AddControllersWithViews(options =>
+{
+options.Filters.Add<DynamicPermissionFilter>();
+});
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 options.UseSqlServer(
@@ -33,6 +38,9 @@ options.Lockout.MaxFailedAccessAttempts = 5;
 .AddEntityFrameworkStores<ApplicationDbContext>();
 
 builder.Services.AddRazorPages();
+
+// Bài 14: đọc quyền của role trong bảng AspNetRoleClaims
+builder.Services.AddScoped<PermissionService>();
 
 // Gửi email qua SMTP (mục "Smtp" trong appsettings)
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));

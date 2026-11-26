@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DemoMVC.Controllers;
 
 // [Route] đặt ở controller làm tiền tố chung cho mọi action
 [Route("cua-hang")]
+// Bài 14: trang bài học, ai cũng xem được (không cần phân quyền)
+[AllowAnonymous]
 public class CuaHangController : Controller
 {
     // GET /cua-hang

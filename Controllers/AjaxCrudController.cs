@@ -11,7 +11,7 @@ namespace DemoMVC.Controllers
     //  - Details(id)  : partial _Details hiển thị trong modal
     //  - Save         : thành công trả JSON, lỗi validation trả lại _Form (HTTP 400) để hiện lỗi trong modal
     //  - Delete       : trả JSON
-    // Bài 13: các trang quản lý dữ liệu phải đăng nhập mới vào được
+    // Bài 13: phải đăng nhập. Bài 14: thêm DynamicPermissionFilter kiểm tra quyền từng action
     [Authorize]
     public abstract class AjaxCrudController : Controller
     {

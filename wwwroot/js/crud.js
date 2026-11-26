@@ -18,6 +18,9 @@
     };
 
     function errorMessage(xhr, fallback) {
+        // Bài 14: không có quyền → server trả 403 kèm { message }
+        if (xhr.responseJSON && xhr.responseJSON.message) return xhr.responseJSON.message;
+        if (xhr.status === 403) return 'Bạn không có quyền thực hiện chức năng này';
         if (xhr.status === 404) return 'Không tìm thấy dữ liệu';
         return fallback;
     }

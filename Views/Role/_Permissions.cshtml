@@ -1,0 +1,52 @@
+@model List<DemoMVC.Services.NhomChucNang>
+@{
+    var role = (Microsoft.AspNetCore.Identity.IdentityRole)ViewBag.Role;
+    var daCap = (HashSet<string>)ViewBag.DaCap;
+}
+@* Bài 14: tích chọn các action role được phép dùng, mỗi nhóm là 1 controller *@
+<form action="@Url.Action("SavePermissions", new { id = role.Id })" method="post" class="ajax-form" novalidate>
+    @Html.AntiForgeryToken()
+    <div class="modal-header">
+        <h2 class="modal-title h5">Phân quyền cho role <strong>@role.Name</strong></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+    </div>
+    <div class="modal-body">
+        <div class="row g-3">
+            @foreach (var nhom in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header py-2">
+                            <label class="form-check mb-0">
+                                <input type="checkbox" class="form-check-input check-all" />
+                                <strong>@nhom.TenHienThi</strong> <small class="text-muted">(@nhom.Controller)</small>
+                            </label>
+                        </div>
+                        <div class="card-body py-2">
+                            @foreach (var cn in nhom.ChucNangs)
+                            {
+                                <label class="form-check">
+                                    <input type="checkbox" class="form-check-input" name="permissions" value="@cn.Key" checked="@daCap.Contains(cn.Key)" />
+                                    @cn.TenHienThi <code class="small">@cn.Action</code>
+                                </label>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Huỷ</button>
+        <button type="submit" class="btn btn-primary">Lưu phân quyền</button>
+    </div>
+</form>
+<script>
+    // Tích ô tiêu đề → chọn/bỏ cả nhóm
+    $('#crudModal .check-all').each(function () {
+        const $boxes = $(this).closest('.card').find('.card-body input');
+        $(this).prop('checked', $boxes.length && $boxes.filter(':checked').length === $boxes.length);
+    }).on('change', function () {
+        $(this).closest('.card').find('.card-body input').prop('checked', this.checked);
+    });
+</script>

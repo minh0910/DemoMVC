@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using DemoMVC.Data;
@@ -7,6 +8,7 @@ using DemoMVC.Models;
 namespace DemoMVC.Controllers
 {
     // Bài 11: CRUD sản phẩm bằng Modal + Ajax
+    [DisplayName("Sản phẩm")]
     public class ProductController : AjaxCrudController
     {
         private readonly ApplicationDbContext _context;

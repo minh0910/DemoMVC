@@ -1,7 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using DemoMVC.Models;
 
 namespace DemoMVC.Controllers;
+
+// Bài 14: trang bài học, ai cũng xem được (không cần phân quyền)
+
+[AllowAnonymous]
 
 public class DuLieuController : Controller
 {

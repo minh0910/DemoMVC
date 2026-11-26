@@ -1,0 +1,38 @@
+@model DemoMVC.Helpers.PaginatedList<DemoMVC.ViewModels.RoleViewModel>
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary">Không có role nào.</div>
+}
+else
+{
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Tên role</th>
+                <th class="text-center">Số người dùng</th>
+                <th class="text-center">Số quyền</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var isAdmin = item.Name == DemoMVC.Data.IdentityDataInitializer.AdminRole;
+                <tr>
+                    <td><strong>@item.Name</strong></td>
+                    <td class="text-center">@item.SoNguoiDung</td>
+                    <td class="text-center">@(isAdmin ? "Toàn quyền" : item.SoQuyen.ToString())</td>
+                    <td class="text-nowrap">
+                        @if (!isAdmin)
+                        {
+                            <button class="btn btn-sm btn-outline-primary" data-modal="@Url.Action("Permissions", new { id = item.Id })">Phân quyền</button>
+                            <button class="btn btn-sm btn-outline-warning" data-modal="@Url.Action("Form", new { id = item.Id })">Sửa</button>
+                            <button class="btn btn-sm btn-outline-danger" data-delete="@Url.Action("Delete", new { id = item.Id })" data-name="role @item.Name">Xoá</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<partial name="_Pager" model="Model" />
