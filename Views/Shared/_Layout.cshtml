@@ -19,7 +19,7 @@
     <header>
         <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container">
-                @* Bấm DemoMVC: mở menu trái chứa các mục 1–7 *@
+                @* Bấm DemoMVC: mở menu trái chứa tất cả các mục 1–15 *@
                 <a class="navbar-brand fw-bold" href="#menuBaiHoc" role="button" data-bs-toggle="offcanvas" aria-controls="menuBaiHoc">&#9776; DemoMVC</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -76,6 +76,36 @@
                 <a class="list-group-item list-group-item-action @(MucDangXem == "DuLieu" ? "active" : "")" asp-area="" asp-controller="DuLieu" asp-action="Index">5. Dữ liệu M-V-C</a>
                 <a class="list-group-item list-group-item-action @(MucDangXem == "TrangThai" ? "active" : "")" asp-area="" asp-controller="TrangThai" asp-action="Index">6. Trạng thái</a>
                 <a class="list-group-item list-group-item-action @(MucDangXem == "BoCuc" ? "active" : "")" asp-area="" asp-controller="BoCuc" asp-action="Index">7. Layout</a>
+                @if (await Can("Product")) { <a class="list-group-item list-group-item-action @(MucDangXem == "Product" ? "active" : "")" asp-area="" asp-controller="Product" asp-action="Index">8. Sản phẩm</a> }
+                @if (await Can("Student") || await Can("Major") || await Can("Faculty"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">10. CRUD với khoá ngoại</div>
+                    @if (await Can("Student")) { <a class="list-group-item list-group-item-action ps-4 @(MucDangXem == "Student" ? "active" : "")" asp-area="" asp-controller="Student" asp-action="Index">Sinh viên</a> }
+                    @if (await Can("Major")) { <a class="list-group-item list-group-item-action ps-4 @(MucDangXem == "Major" ? "active" : "")" asp-area="" asp-controller="Major" asp-action="Index">Ngành học</a> }
+                    @if (await Can("Faculty")) { <a class="list-group-item list-group-item-action ps-4 @(MucDangXem == "Faculty" ? "active" : "")" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a> }
+                }
+                @if (await Can("Faculty"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">11. CRUD bằng Modal và Ajax</div>
+                    @if (await Can("Faculty")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Faculty" asp-action="Index">Khoa</a> }
+                }
+                @if (await Can("Product"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">12. Phân trang và tìm kiếm</div>
+                    @if (await Can("Product")) { <a class="list-group-item list-group-item-action ps-4" asp-area="" asp-controller="Product" asp-action="Index">Sản phẩm</a> }
+                }
+                <div class="list-group-item small fw-semibold text-muted">13. Tích hợp Identity</div>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Register">Đăng ký</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Login">Đăng nhập</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/ForgotPassword">Quên mật khẩu</a>
+                <a class="list-group-item list-group-item-action ps-4" asp-area="Identity" asp-page="/Account/Manage/Index">Tài khoản của tôi</a>
+                @if (await Can("User") || await Can("Role"))
+                {
+                    <div class="list-group-item small fw-semibold text-muted">14. Phân quyền động</div>
+                    @if (await Can("User")) { <a class="list-group-item list-group-item-action ps-4 @(MucDangXem == "User" ? "active" : "")" asp-area="" asp-controller="User" asp-action="Index">Người dùng</a> }
+                    @if (await Can("Role")) { <a class="list-group-item list-group-item-action ps-4 @(MucDangXem == "Role" ? "active" : "")" asp-area="" asp-controller="Role" asp-action="Index">Role và phân quyền</a> }
+                }
+                @if (await Can("Import")) { <a class="list-group-item list-group-item-action @(MucDangXem == "Import" ? "active" : "")" asp-area="" asp-controller="Import" asp-action="Index">15. Nhập dữ liệu từ Excel</a> }
             </div>
         </div>
     </div>
