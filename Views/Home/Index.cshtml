@@ -11,6 +11,11 @@
         (So: 7, Ten: "Layout", MoTa: "Tích hợp Bootstrap 5, tách file CSS, RenderBody và Section.", Controller: "BoCuc"),
         (So: 8, Ten: "Kết nối CSDL và CRUD", MoTa: "SQL Server, Entity, Migrations và CRUD sản phẩm (mục 8–9).", Controller: "Product"),
         (So: 10, Ten: "CRUD với khoá ngoại", MoTa: "Khoa – Ngành – Sinh viên của ĐH Mỏ - Địa chất, sinh mã sinh viên tự động.", Controller: "Student"),
+        (So: 11, Ten: "CRUD bằng Modal và Ajax", MoTa: "Thêm, sửa, xoá, xem chi tiết trong modal, không tải lại trang.", Controller: "Faculty"),
+        (So: 12, Ten: "Phân trang và tìm kiếm", MoTa: "Phân trang, chọn số dòng mỗi trang và tìm kiếm cho tất cả các trang.", Controller: "Product"),
+        (So: 13, Ten: "Tích hợp Identity", MoTa: "Đăng ký, đăng nhập, xác thực email, quên mật khẩu và tài khoản mặc định.", Controller: "/Identity/Account/Manage"),
+        (So: 14, Ten: "Phân quyền động", MoTa: "CRUD Role, gán Role cho người dùng, phân quyền cho từng action của controller.", Controller: "Role"),
+        (So: 15, Ten: "Nhập dữ liệu từ Excel", MoTa: "Tải file mẫu, xem trước, chọn ghi bổ sung hoặc ghi đè cho tất cả các bảng.", Controller: "Import"),
     };
 }
 
@@ -26,7 +31,8 @@
     @foreach (var c in chuDe)
     {
         <div class="col-md-6 col-lg-4">
-            <a class="card h-100 text-decoration-none topic-card" asp-controller="@c.Controller" asp-action="Index">
+            @* Mục 13 là trang Razor của Identity nên dùng đường dẫn trực tiếp *@
+            <a class="card h-100 text-decoration-none topic-card" href="@(c.Controller.StartsWith("/") ? c.Controller : Url.Action("Index", c.Controller))">
                 <div class="card-body">
                     <span class="badge text-bg-primary mb-2">Mục @c.So</span>
                     <h5 class="card-title text-dark">@c.Ten</h5>
