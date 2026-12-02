@@ -35,7 +35,13 @@
                         </div>
                         <button type="submit" class="btn btn-primary">Xem trước</button>
                         <a class="btn btn-outline-success" asp-action="Template" asp-route-table="@Model.Table">Tải file mẫu</a>
+                        <a class="btn btn-outline-secondary" href="~/mau-excel/@(Model.Table).xlsx" download>Tải file dữ liệu thử</a>
                     </form>
+                    @* File dữ liệu thử để trong wwwroot/mau-excel, ai cũng tải về rồi upload lại được để thử chức năng *@
+                    <div class="form-text mt-2">
+                        <strong>File dữ liệu thử</strong> có sẵn vài dòng mới, 1 dòng đã có và 1 dòng lỗi:
+                        tải về rồi upload lại để thử ngay, không cần tự điền.
+                    </div>
                 </div>
             </div>
         </div>
