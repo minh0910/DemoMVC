@@ -36,6 +36,8 @@ jobs:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
           # Bài 13: mật khẩu admin mặc định và tài khoản SMTP gửi mail (không bắt buộc)
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          QUANLY_PASSWORD: ${{ secrets.QUANLY_PASSWORD }}
+          NHANVIEN_PASSWORD: ${{ secrets.NHANVIEN_PASSWORD }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -45,10 +47,10 @@ jobs:
             echo "::warning::Chưa có secret DB_CONNECTION_STRING, trang Product sẽ không kết nối được CSDL"
             exit 0
           fi
-          jq -n --arg cs "$DB_CONNECTION_STRING" --arg admin "$ADMIN_PASSWORD" \
+          jq -n --arg cs "$DB_CONNECTION_STRING" --arg admin "$ADMIN_PASSWORD" --arg ql "$QUANLY_PASSWORD" --arg nv "$NHANVIEN_PASSWORD" \
                 --arg host "$SMTP_HOST" --arg user "$SMTP_USERNAME" --arg pass "$SMTP_PASSWORD" '
             {ConnectionStrings: {DefaultConnection: $cs}}
-            + (if $admin != "" then {DefaultUsers: [{Password: $admin}]} else {} end)
+            + (if $admin != "" then {DefaultUsers: [{Password: $admin}, {Password: $ql}, {Password: $nv}]} else {} end)
             + (if $host != "" then {Smtp: {Host: $host, UserName: $user, Password: $pass, SenderEmail: $user}} else {} end)
           ' > ./publish/appsettings.Production.json
 
