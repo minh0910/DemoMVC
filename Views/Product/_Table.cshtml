@@ -21,7 +21,7 @@ else
                     <tr>
                         <td>@item.Name</td>
                         <td class="text-end">@item.Price.ToString("N0") đ</td>
-                        <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@item.CreatedAt.ToGioVietNam().ToString("dd/MM/yyyy HH:mm")</td>
                         <td class="text-nowrap">
                             <button class="btn btn-sm btn-outline-info" data-modal="@Url.Action("Details", new { id = item.Id })">Chi tiết</button>
                             <button class="btn btn-sm btn-outline-warning" data-modal="@Url.Action("Form", new { id = item.Id })">Sửa</button>
