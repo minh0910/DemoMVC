@@ -45,6 +45,10 @@
                                 </ul>
                             </li>
                         }
+                        @if (await Can("Import"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Import" asp-action="Index">15. Nhập Excel</a></li>
+                        }
                         @if (await Can("User") || await Can("Role"))
                         {
                             <li class="nav-item dropdown">

@@ -1,0 +1,102 @@
+@model DemoMVC.ViewModels.ImportPreviewViewModel
+@{
+    ViewData["Title"] = "Xem trước dữ liệu - " + Model.Importer.Title;
+}
+
+<h1>@ViewData["Title"]</h1>
+<p>File <strong>@Model.FileName</strong>: @Model.Rows.Count dòng</p>
+<p>
+    <span class="badge text-bg-success fs-6">Mới: @Model.SoDongMoi</span>
+    <span class="badge text-bg-warning fs-6">Đã có: @Model.SoDongTrung</span>
+    <span class="badge text-bg-danger fs-6">Lỗi (bỏ qua): @Model.SoDongLoi</span>
+</p>
+
+@if (Model.SoDongMoi + Model.SoDongTrung == 0)
+{
+    <div class="alert alert-danger">Không có dòng hợp lệ để nhập, hãy sửa file rồi upload lại.</div>
+    <a asp-action="Index" asp-route-table="@Model.Importer.Table" class="btn btn-secondary mb-3">Quay lại</a>
+}
+else
+{
+    <form asp-action="Confirm" method="post" id="confirmForm" class="card card-body mb-3">
+        <input type="hidden" name="table" value="@Model.Importer.Table" />
+        <input type="hidden" name="fileId" value="@Model.FileId" />
+        <div class="form-check">
+            <input class="form-check-input" type="radio" name="mode" id="append" value="Append" checked />
+            <label class="form-check-label" for="append">
+                <strong>Ghi bổ sung</strong>: thêm @Model.SoDongMoi dòng mới, bỏ qua @Model.SoDongTrung dòng đã có
+            </label>
+        </div>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="radio" name="mode" id="overwrite" value="Overwrite" />
+            <label class="form-check-label" for="overwrite">
+                <strong>Ghi đè</strong>: thêm @Model.SoDongMoi dòng mới và cập nhật @Model.SoDongTrung dòng đã có theo file
+            </label>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primary">Xác nhận</button>
+            <a asp-action="Index" asp-route-table="@Model.Importer.Table" class="btn btn-outline-secondary">Huỷ</a>
+        </div>
+    </form>
+}
+
+<div class="table-responsive">
+    <table class="table table-sm table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Dòng</th>
+                @foreach (var col in Model.Importer.Columns)
+                {
+                    <th>@col.Header</th>
+                }
+                <th>Kết quả kiểm tra</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr class="@(!row.IsValid ? "table-danger" : row.Exists ? "table-warning" : "")">
+                    <td>@row.RowNumber</td>
+                    @foreach (var col in Model.Importer.Columns)
+                    {
+                        <td>@row[col.Header]</td>
+                    }
+                    <td>
+                        @if (!row.IsValid)
+                        {
+                            <ul class="mb-0 ps-3 small text-danger">
+                                @foreach (var e in row.Errors)
+                                {
+                                    <li>@e</li>
+                                }
+                            </ul>
+                        }
+                        else if (row.Exists)
+                        {
+                            <span>Đã có</span>
+                        }
+                        else
+                        {
+                            <span class="text-success">Mới</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        // Bài 15: hỏi lại trước khi ghi
+        $('#confirmForm').on('submit', function (e) {
+            const ghiDe = $('#overwrite').is(':checked');
+            const msg = ghiDe
+                ? 'Ghi đè: @Model.SoDongTrung dòng đã có sẽ bị cập nhật theo file. Bạn chắc chắn?'
+                : 'Ghi bổ sung: thêm @Model.SoDongMoi dòng mới, bỏ qua dòng đã có. Tiếp tục?';
+            if (!confirm(msg)) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

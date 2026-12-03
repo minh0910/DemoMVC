@@ -2,6 +2,7 @@ using DemoMVC.Data;
 using DemoMVC.Filters;
 using DemoMVC.Models;
 using DemoMVC.Services;
+using DemoMVC.Services.Excel;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +42,12 @@ builder.Services.AddRazorPages();
 
 // Bài 14: đọc quyền của role trong bảng AspNetRoleClaims
 builder.Services.AddScoped<PermissionService>();
+
+// Bài 15: nhập Excel, mỗi bảng 1 importer (thêm bảng mới chỉ cần thêm 1 dòng ở đây)
+builder.Services.AddScoped<ExcelImporter, ProductImporter>();
+builder.Services.AddScoped<ExcelImporter, FacultyImporter>();
+builder.Services.AddScoped<ExcelImporter, MajorImporter>();
+builder.Services.AddScoped<ExcelImporter, StudentImporter>();
 
 // Gửi email qua SMTP (mục "Smtp" trong appsettings)
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection("Smtp"));

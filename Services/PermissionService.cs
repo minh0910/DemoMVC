@@ -46,6 +46,9 @@ namespace DemoMVC.Services
             ["NextCode"] = "Xem trước mã sinh viên",
             ["Permissions"] = "Xem phân quyền",
             ["SavePermissions"] = "Lưu phân quyền",
+            ["Template"] = "Tải file Excel mẫu",
+            ["Upload"] = "Upload file, xem trước",
+            ["Confirm"] = "Xác nhận nhập dữ liệu",
         };
 
         private readonly ApplicationDbContext _context;

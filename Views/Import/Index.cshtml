@@ -1,0 +1,58 @@
+@model DemoMVC.Services.Excel.ExcelImporter?
+@{
+    ViewData["Title"] = "Nhập dữ liệu từ Excel";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">
+    B1: chọn bảng và tải file mẫu &rarr; B2: điền dữ liệu, upload để xem trước &rarr;
+    B3: chọn <strong>Ghi bổ sung</strong> (chỉ thêm dòng mới) hoặc <strong>Ghi đè</strong> (cập nhật cả dòng đã có) rồi xác nhận.
+</p>
+
+<partial name="_ThongBao" />
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <label class="form-label" for="table">Bảng dữ liệu</label>
+        <select id="table" name="table" class="form-select" asp-items="ViewBag.TableList" onchange="this.form.submit()">
+            <option value="">-- Chọn bảng --</option>
+        </select>
+    </div>
+</form>
+
+@if (Model != null)
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header fw-bold">Upload file - @Model.Title</div>
+                <div class="card-body">
+                    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="table" value="@Model.Table" />
+                        <div class="mb-3">
+                            <input type="file" name="file" class="form-control" accept=".xlsx" required />
+                            <div class="form-text">File .xlsx, tối đa 5 MB, dòng đầu tiên là tên cột.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Xem trước</button>
+                        <a class="btn btn-outline-success" asp-action="Template" asp-route-table="@Model.Table">Tải file mẫu</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <table class="table table-sm table-bordered">
+                <thead class="table-light"><tr><th>Cột</th><th>Ghi chú</th></tr></thead>
+                <tbody>
+                    @foreach (var col in Model.Columns)
+                    {
+                        <tr>
+                            <td>@col.Header @if (col.Required) { <span class="text-danger">*</span> }</td>
+                            <td>@col.Note</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p class="small text-muted">Dòng được coi là <strong>đã có</strong> khi trùng: @Model.KeyNote.</p>
+        </div>
+    </div>
+}
