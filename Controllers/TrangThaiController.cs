@@ -1,3 +1,4 @@
+using DemoMVC.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,7 +33,7 @@ public class TrangThaiController : Controller
     // cheDo: "doc" (đọc thường), "peek" (đọc không xoá), "keep" (đọc rồi giữ lại)
     public IActionResult GuiTempData(string cheDo = "doc")
     {
-        TempData["ThongBao"] = $"TempData được gán lúc {DateTime.Now:HH:mm:ss}";
+        TempData["ThongBao"] = $"TempData được gán lúc {GioVietNam.Now:HH:mm:ss}";
         ViewBag.ThongBao = "ViewBag được gán trước khi redirect";
         return RedirectToAction(nameof(NhanTempData), new { cheDo });
     }

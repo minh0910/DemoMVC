@@ -12,7 +12,7 @@
 <pre class="code">public IActionResult ControllerSangView()
 {
     ViewBag.TieuDe = "Xin chào từ Controller!";
-    ViewData["ThoiGian"] = DateTime.Now;
+    ViewData["ThoiGian"] = GioVietNam.Now;
     ViewBag.DsMonHoc = new List&lt;string&gt;
         { "Lập trình C#", "ASP.NET Core MVC", "Cơ sở dữ liệu" };
     return View();

@@ -91,7 +91,7 @@ namespace DemoMVC.Controllers
             {
                 student = new Student
                 {
-                    EnrollmentYear = DateTime.Now.Year,
+                    EnrollmentYear = GioVietNam.Now.Year,
                     TrainingSystemCode = "21",
                 };
             }

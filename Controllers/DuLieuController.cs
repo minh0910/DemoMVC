@@ -1,3 +1,4 @@
+using DemoMVC.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using DemoMVC.Models;
@@ -28,7 +29,7 @@ public class DuLieuController : Controller
     public IActionResult ControllerSangView()
     {
         ViewBag.TieuDe = "Xin chào từ Controller!";
-        ViewData["ThoiGian"] = DateTime.Now;
+        ViewData["ThoiGian"] = GioVietNam.Now;
         ViewBag.DsMonHoc = new List<string> { "Lập trình C#", "ASP.NET Core MVC", "Cơ sở dữ liệu" };
         return View();
     }
@@ -55,7 +56,7 @@ public class DuLieuController : Controller
     {
         ViewBag.HoTen = hoTen;
         ViewBag.NamSinh = namSinh;
-        ViewBag.Tuoi = DateTime.Now.Year - namSinh;
+        ViewBag.Tuoi = GioVietNam.Now.Year - namSinh;
         ViewBag.GioiTinh = form["gioiTinh"]; // cách khác: đọc từ IFormCollection
         return View();
     }

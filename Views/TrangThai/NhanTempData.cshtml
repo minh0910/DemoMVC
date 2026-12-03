@@ -23,7 +23,7 @@
         <div class="col-lg-6">
 <pre class="code">public IActionResult GuiTempData(string cheDo)
 {
-    TempData["ThongBao"] = $"TempData được gán lúc {DateTime.Now:HH:mm:ss}";
+    TempData["ThongBao"] = $"TempData được gán lúc {GioVietNam.Now:HH:mm:ss}";
     ViewBag.ThongBao = "ViewBag được gán trước khi redirect";
     return RedirectToAction("NhanTempData", new { cheDo });
 }

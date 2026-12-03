@@ -63,7 +63,7 @@ public IActionResult ViewSangController(
     string hoTen, int namSinh, IFormCollection form)
 {
     ViewBag.HoTen = hoTen;                  <span class="cm">// qua tham số</span>
-    ViewBag.Tuoi = DateTime.Now.Year - namSinh;
+    ViewBag.Tuoi = GioVietNam.Now.Year - namSinh;
     ViewBag.GioiTinh = form["gioiTinh"];    <span class="cm">// qua IFormCollection</span>
     return View();
 }</pre>
@@ -77,7 +77,7 @@ public IActionResult ViewSangController(
                     </div>
                     <div class="mb-2">
                         <label class="form-label">Năm sinh</label>
-                        <input name="namSinh" type="number" class="form-control" required min="1900" max="@DateTime.Now.Year" value="@ViewBag.NamSinh" />
+                        <input name="namSinh" type="number" class="form-control" required min="1900" max="@GioVietNam.Now.Year" value="@ViewBag.NamSinh" />
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Giới tính</label>
